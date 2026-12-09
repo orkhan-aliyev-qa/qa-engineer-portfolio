@@ -13,7 +13,6 @@ This section contains the **foundation** of QA work — the artifacts a tester p
 | [test-cases/](./test-cases/) | Detailed test cases as CSV (Excel-compatible) for Login, Registration, Search, Cart, Checkout |
 | [bug-reports/](./bug-reports/) | 6 documented bugs with reproduction, severity, impact, and suggested fixes |
 | [checklists/](./checklists/) | Smoke test and regression checklists |
-| [mind-maps/](./mind-maps/) | Visual coverage maps |
 
 ## Targets Under Test
 

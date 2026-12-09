@@ -43,7 +43,7 @@ Each section covers a distinct QA discipline. Together they tell one story: **a 
 
 | # | Section | Focus | Tech |
 |---|---|---|---|
-| 01 | [Manual Testing](./01-manual-testing/) | Test plans, test cases, bug reports, checklists | Excel, Markdown |
+| 01 | [Manual Testing](./01-manual-testing/) | Test plans, test cases, bug reports, checklists | CSV, Markdown |
 | 02 | [Jira Workflow](./02-jira-workflow/) | Sprint boards, bug lifecycle, dashboards | Jira |
 | 03 | [SQL Queries](./03-sql-queries/) | Data validation queries, joins, window functions | SQL |
 | 04 | [API Testing](./04-postman-api-testing/) | REST API collections, env variables, CI runs | Postman, Newman |
@@ -52,7 +52,7 @@ Each section covers a distinct QA discipline. Together they tell one story: **a 
 | 07 | [Selenium + Java](./07-selenium-java/) | TestNG framework, hand-rolled POM, SauceDemo + Demoblaze, headless-Chrome CI | Selenium 4, Java 17, TestNG, Maven |
 | 08 | [Performance (k6)](./08-performance-k6/) | Smoke / load / stress, thresholds as gates, per-endpoint budgets | k6, JavaScript |
 
-Each section has its own README with run instructions and screenshots.
+Each section has its own README with details and run instructions.
 
 **Cross-cutting documents** tie the sections together:
 
@@ -118,7 +118,7 @@ newman run collections/automation-exercise-api.postman_collection.json
               │                │                │
        ┌──────▼──────┐  ┌──────▼──────┐  ┌─────▼──────┐
        │  Bug Report │  │ Test Cases  │  │  Checklist │   ← document
-       │   (Jira)    │  │   (Excel)   │  │ (Markdown) │
+       │   (Jira)    │  │    (CSV)    │  │ (Markdown) │
        └──────┬──────┘  └──────┬──────┘  └─────┬──────┘
               │                │                │
               └────────────────┼────────────────┘

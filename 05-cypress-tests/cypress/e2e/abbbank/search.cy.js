@@ -14,8 +14,13 @@
 // ============================================================
 
 import searchPage from '../../pages/abbbank/SearchPage'
+import { skipSuiteIfBlocked } from '../../support/commands'
 
 describe('ABB Bank — Site Search', () => {
+  // abb-bank.az added bot protection (403 for automated clients, Dec 2026).
+  // See skipSuiteIfBlocked() in support/commands.js.
+  before(function () { skipSuiteIfBlocked.call(this, 'https://abb-bank.az/') })
+
   beforeEach(() => {
     searchPage.visit().openSearchPanel()
   })

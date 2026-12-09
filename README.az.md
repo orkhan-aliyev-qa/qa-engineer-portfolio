@@ -43,7 +43,7 @@ Hər bölmə ayrı bir QA sahəsini əhatə edir. Birlikdə bir hekayə danış�
 
 | # | Bölmə | Fokus | Texnologiya |
 |---|---|---|---|
-| 01 | [Manual Testing](./01-manual-testing/) | Test planları, test case-lər, bug hesabatları, checklist-lər | Excel, Markdown |
+| 01 | [Manual Testing](./01-manual-testing/) | Test planları, test case-lər, bug hesabatları, checklist-lər | CSV, Markdown |
 | 02 | [Jira Workflow](./02-jira-workflow/) | Sprint board-ları, bug həyat dövrü, dashboard-lar | Jira |
 | 03 | [SQL Queries](./03-sql-queries/) | Data validasiya sorğuları, join-lar, window funksiyaları | SQL |
 | 04 | [API Testing](./04-postman-api-testing/) | REST API kolleksiyaları, env dəyişənləri, CI run-lar | Postman, Newman |
@@ -52,7 +52,7 @@ Hər bölmə ayrı bir QA sahəsini əhatə edir. Birlikdə bir hekayə danış�
 | 07 | [Selenium + Java](./07-selenium-java/) | TestNG framework, əl ilə yazılmış POM, SauceDemo + Demoblaze, headless-Chrome CI | Selenium 4, Java 17, TestNG, Maven |
 | 08 | [Performance (k6)](./08-performance-k6/) | Smoke / load / stress, gate kimi threshold-lar, endpoint-lər üzrə büdcələr | k6, JavaScript |
 
-Hər bölmənin işə salma təlimatları və ekran görüntüləri olan öz README-si var.
+Hər bölmənin ətraflı izahı və işə salma təlimatları olan öz README-si var.
 
 **Kəsişən (cross-cutting) sənədlər** bölmələri bir-birinə bağlayır:
 
@@ -118,7 +118,7 @@ newman run collections/automation-exercise-api.postman_collection.json
               │                │                │
        ┌──────▼──────┐  ┌──────▼──────┐  ┌─────▼──────┐
        │  Bug Report │  │ Test Cases  │  │  Checklist │   ← sənədləşdir
-       │   (Jira)    │  │   (Excel)   │  │ (Markdown) │
+       │   (Jira)    │  │    (CSV)    │  │ (Markdown) │
        └──────┬──────┘  └──────┬──────┘  └─────┬──────┘
               │                │                │
               └────────────────┼────────────────┘

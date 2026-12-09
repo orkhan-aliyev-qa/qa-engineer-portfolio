@@ -30,17 +30,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: 05-cypress-tests/package-lock.json
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         env:
           # Tests that require a pre-registered user on demoblaze.com
           # or automationexercise.com cannot run in CI (we have no way
@@ -60,7 +60,7 @@ jobs:
 
       - name: Upload screenshots on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-screenshots-${{ matrix.browser }}
           path: 05-cypress-tests/cypress/screenshots
@@ -69,7 +69,7 @@ jobs:
 
       - name: Upload Mochawesome report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-report-${{ matrix.browser }}
           path: 05-cypress-tests/cypress/reports

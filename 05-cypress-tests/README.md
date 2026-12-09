@@ -20,12 +20,14 @@ End-to-end UI automation built with **Cypress + JavaScript**, applying the **Pag
 | [Automation Exercise](https://automationexercise.com/) | Demo e-commerce | `e2e/automationexercise/login.cy.js` | 12 (5 positive, 5 negative, 2 UI/security) | [`login-test-cases.csv`](../01-manual-testing/test-cases/login-test-cases.csv) |
 | [Automation Exercise](https://automationexercise.com/) | Demo e-commerce | `e2e/automationexercise/cart.cy.js` | 8 (7 positive, 1 negative) | [`cart-test-cases.csv`](../01-manual-testing/test-cases/cart-test-cases.csv) |
 | [ABB Bank](https://kredit.abb-bank.az/cash-loan) | **Production banking** | `e2e/abbbank/credit-calculator.cy.js` | 6 (4 positive, 2 boundary) | Standalone |
-| [ABB Bank](https://abb-bank.az/) | **Production banking** | `e2e/abbbank/currency-converter.cy.js` | 8 (6 UI, 2 HTTP-level) | Standalone |
-| [ABB Bank](https://abb-bank.az/) | **Production banking** | `e2e/abbbank/search.cy.js` | 6 (3 positive, 3 resilience) | Standalone |
+| [ABB Bank](https://abb-bank.az/) | **Production banking** | `e2e/abbbank/currency-converter.cy.js` | 8 (6 UI, 2 HTTP-level) | Standalone — auto-skipped while the site blocks bots ¹ |
+| [ABB Bank](https://abb-bank.az/) | **Production banking** | `e2e/abbbank/search.cy.js` | 6 (3 positive, 3 resilience) | Standalone — auto-skipped while the site blocks bots ¹ |
 | [Rabitabank](https://www.rabitabank.com/) | **Production banking** | `e2e/rabitabank/navigation.cy.js` | 8 (HTTP 200 + render checks) | Standalone |
 | [The Internet](https://the-internet.herokuapp.com/) | Automation playground | `e2e/theinternet/form-elements.cy.js` | 4 (dropdown, checkboxes, dynamic DOM, number input) | Standalone |
 | [The Internet](https://the-internet.herokuapp.com/) | Automation playground | `e2e/theinternet/interactions.cy.js` | 7 (alerts, iframe, async wait, file upload, windows) | Standalone |
 | [Tap.az](https://tap.az/) | **Production AZ e-commerce** | `e2e/tapaz/search.cy.js` | 10 (search, category, filters, edge) | Standalone |
+
+> ¹ In Dec 2026 `abb-bank.az` started answering every automated request with **403 Forbidden** (bot protection). That is an environment change, not a product bug — so these two suites check reachability first and mark themselves *pending* instead of turning CI red (see `skipSuiteIfBlocked()` in `cypress/support/commands.js`). We never try to evade the block; if it is lifted, the tests run again automatically. The credit-calculator spec (`kredit.abb-bank.az`) is unaffected and still runs.
 
 **Roadmap** (added one at a time as each is stabilized):
 

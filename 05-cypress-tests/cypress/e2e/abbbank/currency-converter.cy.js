@@ -12,8 +12,13 @@
 // ============================================================
 
 import currencyPage from '../../pages/abbbank/CurrencyConverterPage'
+import { skipSuiteIfBlocked } from '../../support/commands'
 
 describe('ABB Bank — Currency Converter / Rates', () => {
+  // abb-bank.az added bot protection (403 for automated clients, Dec 2026).
+  // See skipSuiteIfBlocked() in support/commands.js.
+  before(function () { skipSuiteIfBlocked.call(this, 'https://abb-bank.az/') })
+
   // ----------------------------------------------------------
   // UI TESTS (need the page open in the browser)
   // ----------------------------------------------------------
