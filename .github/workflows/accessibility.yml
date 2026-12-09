@@ -22,7 +22,7 @@ on:
 jobs:
   a11y:
     name: WCAG 2.1 AA audit (axe-core)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     defaults:

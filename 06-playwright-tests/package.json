@@ -18,8 +18,8 @@
     "trace": "playwright show-trace"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.10.1",
-    "@playwright/test": "^1.48.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^20.12.0",
     "typescript": "^5.4.5"
   }

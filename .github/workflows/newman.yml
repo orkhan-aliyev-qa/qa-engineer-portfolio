@@ -16,7 +16,7 @@ on:
 jobs:
   newman-run:
     name: Newman against AE + restful-booker APIs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     defaults:
       run:

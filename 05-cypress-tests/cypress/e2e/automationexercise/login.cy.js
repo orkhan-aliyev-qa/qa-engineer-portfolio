@@ -24,7 +24,7 @@ import loginPage from '../../pages/automationexercise/LoginPage'
 // Auth-dependent tests require a pre-registered user on automationexercise.com.
 // In CI we can't create that user, so we skip them via Cypress env var.
 // Locally, leave CI_SKIP_AUTH_TESTS unset to run the full suite.
-const itIfAuth = Cypress.env('CI_SKIP_AUTH_TESTS') ? it.skip : it
+const itIfAuth = Cypress.expose('CI_SKIP_AUTH_TESTS') ? it.skip : it
 
 describe('Automation Exercise — Login Flow', () => {
   let users

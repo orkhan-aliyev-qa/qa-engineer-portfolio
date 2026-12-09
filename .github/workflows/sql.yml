@@ -16,7 +16,7 @@ on:
 jobs:
   sql-validate:
     name: Validate every query against expected output
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     defaults:
       run:

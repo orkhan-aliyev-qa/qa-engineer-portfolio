@@ -20,7 +20,7 @@ import loginPage from '../../pages/demoblaze/LoginPage'
 // Auth-dependent tests require a pre-registered user on demoblaze.com.
 // In CI we can't create that user, so we skip them via Cypress env var.
 // Locally, leave CI_SKIP_AUTH_TESTS unset to run the full suite.
-const itIfAuth = Cypress.env('CI_SKIP_AUTH_TESTS') ? it.skip : it
+const itIfAuth = Cypress.expose('CI_SKIP_AUTH_TESTS') ? it.skip : it
 
 describe('Demoblaze — Login Flow', () => {
   let users

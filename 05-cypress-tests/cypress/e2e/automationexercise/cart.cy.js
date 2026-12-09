@@ -15,7 +15,7 @@ import productsPage from '../../pages/automationexercise/ProductsPage'
 import cartPage     from '../../pages/automationexercise/CartPage'
 
 // Same auth-skip pattern as the login spec.
-const itIfAuth = Cypress.env('CI_SKIP_AUTH_TESTS') ? it.skip : it
+const itIfAuth = Cypress.expose('CI_SKIP_AUTH_TESTS') ? it.skip : it
 
 const PRODUCT_A = 'Blue Top'
 const PRODUCT_B = 'Men Tshirt'

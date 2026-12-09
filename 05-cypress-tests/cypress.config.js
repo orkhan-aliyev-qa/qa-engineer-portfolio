@@ -5,6 +5,12 @@ module.exports = defineConfig({
     // Each spec sets its own baseUrl via cy.visit('https://...')
     // because this portfolio tests multiple production sites.
     baseUrl: null,
+
+    // Cypress 16 removed Cypress.env(); non-secret flags are exposed to
+    // specs explicitly and read with Cypress.expose().
+    expose: {
+      CI_SKIP_AUTH_TESTS: process.env.CYPRESS_CI_SKIP_AUTH_TESTS === 'true',
+    },
     viewportWidth: 1440,
     viewportHeight: 900,
 
