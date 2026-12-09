@@ -99,6 +99,14 @@ export class InteractionsPage {
    * body (proving cross-frame access via frameLocator).
    */
   async typeIntoEditor(text: string): Promise<this> {
+    // Wait until TinyMCE has finished initializing: calling setContent
+    // earlier is silently overwritten by the editor's own init content
+    // (seen on fast CI runners as "Your content goes here.").
+    await this.page.waitForFunction(() => {
+      const w = window as unknown as { tinyMCE?: any; tinymce?: any }
+      const ed = (w.tinyMCE || w.tinymce)?.activeEditor
+      return Boolean(ed && ed.initialized)
+    })
     await this.page.evaluate((t) => {
       const w = window as unknown as { tinyMCE?: any; tinymce?: any }
       const tm = w.tinyMCE || w.tinymce
