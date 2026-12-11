@@ -1,0 +1,160 @@
+name: Publish Test Reports
+
+# Runs the main suites and publishes their HTML reports to GitHub Pages:
+# https://orkhan-aliyev-qa.github.io/qa-engineer-portfolio/
+# Reports are published even when tests fail. A red report is still a report.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '04-postman-api-testing/**'
+      - '05-cypress-tests/**'
+      - '06-playwright-tests/**'
+      - '.github/workflows/reports.yml'
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday 06:00 UTC, so the live sites stay checked
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  playwright:
+    name: Playwright (Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 06-playwright-tests
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 06-playwright-tests/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests
+        env:
+          CI_SKIP_AUTH_TESTS: 'true'
+        run: npx playwright test --project=chromium --reporter=list,html
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: site-playwright
+          path: 06-playwright-tests/playwright-report
+          if-no-files-found: ignore
+          retention-days: 3
+
+  cypress:
+    name: Cypress (Chrome)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 05-cypress-tests/package-lock.json
+      - name: Cypress run
+        uses: cypress-io/github-action@v7
+        env:
+          CYPRESS_CI_SKIP_AUTH_TESTS: 'true'
+        with:
+          working-directory: 05-cypress-tests
+          browser: chrome
+          install-command: npm ci
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: site-cypress
+          path: 05-cypress-tests/cypress/reports
+          if-no-files-found: ignore
+          retention-days: 3
+
+  newman:
+    name: Newman API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 04-postman-api-testing
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 04-postman-api-testing/package-lock.json
+      - run: npm ci
+      - name: Run both collections
+        run: |
+          mkdir -p newman-reports
+          status=0
+          npx newman run collections/automation-exercise-api.postman_collection.json \
+            -e environments/automation-exercise.postman_environment.json \
+            --env-var "CI=true" \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/automation-exercise.html || status=1
+          npx newman run collections/restful-booker-api.postman_collection.json \
+            -e environments/restful-booker.postman_environment.json \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export newman-reports/restful-booker.html || status=1
+          exit $status
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: site-newman
+          path: 04-postman-api-testing/newman-reports
+          if-no-files-found: ignore
+          retention-days: 3
+
+  publish:
+    name: Deploy to GitHub Pages
+    needs: [playwright, cypress, newman]
+    if: always()
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/pages
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: site-*
+          path: downloaded
+      - name: Build site
+        env:
+          PW: ${{ needs.playwright.result }}
+          CY: ${{ needs.cypress.result }}
+          NM: ${{ needs.newman.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p site
+          [ -d downloaded/site-playwright ] && cp -r downloaded/site-playwright site/playwright
+          [ -d downloaded/site-cypress ]    && cp -r downloaded/site-cypress    site/cypress
+          [ -d downloaded/site-newman ]     && cp -r downloaded/site-newman     site/newman
+          badge() { case "$1" in success) echo '<span class="ok">passed</span>';; *) echo '<span class="fail">'"$1"'</span>';; esac; }
+          sed -e "s|{{PW}}|$(badge "$PW")|" \
+              -e "s|{{CY}}|$(badge "$CY")|" \
+              -e "s|{{NM}}|$(badge "$NM")|" \
+              -e "s|{{DATE}}|$(date -u '+%Y-%m-%d %H:%M UTC')|" \
+              -e "s|{{SHA}}|${GITHUB_SHA::7}|" \
+              -e "s|{{RUN}}|$RUN_URL|" \
+              .github/pages/index.html > site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

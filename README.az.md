@@ -12,6 +12,7 @@
 [![k6 Performance](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/k6.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/k6.yml)
 [![Selenium Java](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/selenium.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/selenium.yml)
 [![GitLab CI](https://img.shields.io/badge/GitLab_CI-configured-FC6D26?logo=gitlab&logoColor=white)](https://gitlab.com/orkhanaliyev/qa-engineer-portfolio/-/blob/main/.gitlab-ci.yml)
+[![Test Reports](https://img.shields.io/badge/📊_Live_Test_Reports-GitHub_Pages-2088FF)](https://orkhan-aliyev-qa.github.io/qa-engineer-portfolio/)
 
 > İki yerdə hostlanır: **[GitHub](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio)** və **[GitLab](https://gitlab.com/orkhanaliyev/qa-engineer-portfolio)**. Bütün avtomatlaşdırılmış CI **GitHub Actions** üzərində işləyir (yeddi yol-əhatəli (path-scoped) workflow — brauzer E2E və headless Selenium daxil); manual-tetiklə işləyən **[`.gitlab-ci.yml`](./.gitlab-ci.yml)** isə sürətli headless suite-ləri (SQL, API, k6 smoke) GitLab CI-da güzgüləyir.
 

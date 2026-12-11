@@ -12,6 +12,7 @@
 [![k6 Performance](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/k6.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/k6.yml)
 [![Selenium Java](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/selenium.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio/actions/workflows/selenium.yml)
 [![GitLab CI](https://img.shields.io/badge/GitLab_CI-configured-FC6D26?logo=gitlab&logoColor=white)](https://gitlab.com/orkhanaliyev/qa-engineer-portfolio/-/blob/main/.gitlab-ci.yml)
+[![Test Reports](https://img.shields.io/badge/📊_Live_Test_Reports-GitHub_Pages-2088FF)](https://orkhan-aliyev-qa.github.io/qa-engineer-portfolio/)
 
 > Dual-hosted on **[GitHub](https://github.com/orkhan-aliyev-qa/qa-engineer-portfolio)** and **[GitLab](https://gitlab.com/orkhanaliyev/qa-engineer-portfolio)**. All automated CI runs on **GitHub Actions** (seven path-scoped workflows, incl. browser E2E and headless Selenium); a manual-trigger **[`.gitlab-ci.yml`](./.gitlab-ci.yml)** mirrors the fast headless suites (SQL, API, k6 smoke) on GitLab CI.
 
