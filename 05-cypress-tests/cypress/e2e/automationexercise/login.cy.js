@@ -20,6 +20,7 @@
 // ============================================================
 
 import loginPage from '../../pages/automationexercise/LoginPage'
+import { skipSuiteIfBlocked } from '../../support/commands'
 
 // Auth-dependent tests require a pre-registered user on automationexercise.com.
 // In CI we can't create that user, so we skip them via Cypress env var.
@@ -27,6 +28,10 @@ import loginPage from '../../pages/automationexercise/LoginPage'
 const itIfAuth = Cypress.expose('CI_SKIP_AUTH_TESTS') ? it.skip : it
 
 describe('Automation Exercise — Login Flow', () => {
+  // Since Dec 2026 automationexercise.com answers Cypress/CI traffic with 403 (bot protection).
+  // Environment change, not a product bug: skip instead of failing. See support/commands.js.
+  before(function () { skipSuiteIfBlocked.call(this, 'https://automationexercise.com/') })
+
   let users
 
   before(() => {

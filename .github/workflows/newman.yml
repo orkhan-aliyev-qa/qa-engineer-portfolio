@@ -36,7 +36,17 @@ jobs:
       - name: Install Newman + reporter
         run: npm ci
 
+      - name: Check if Automation Exercise API blocks CI traffic
+        id: ae
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://automationexercise.com/api/productsList)
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "403" ]; then
+            echo "::warning title=Automation Exercise blocked::API returned 403 (bot protection) - AE collection skipped. Environment change, not a product bug."
+          fi
+
       - name: Run Automation Exercise collection
+        if: steps.ae.outputs.status != '403'
         # --env-var CI=true makes the verifyLogin (valid creds) test skip
         # itself if AE's user is not provisioned — same pattern as Cypress.
         run: |

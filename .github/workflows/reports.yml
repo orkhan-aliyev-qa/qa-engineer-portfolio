@@ -95,15 +95,25 @@ jobs:
           cache: 'npm'
           cache-dependency-path: 04-postman-api-testing/package-lock.json
       - run: npm ci
+      - name: Check if Automation Exercise API blocks CI traffic
+        id: ae
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://automationexercise.com/api/productsList)
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "403" ]; then
+            echo "::warning title=Automation Exercise blocked::API returned 403 (bot protection) - AE collection skipped. Environment change, not a product bug."
+          fi
       - name: Run both collections
         run: |
           mkdir -p newman-reports
           status=0
-          npx newman run collections/automation-exercise-api.postman_collection.json \
-            -e environments/automation-exercise.postman_environment.json \
-            --env-var "CI=true" \
-            --reporters cli,htmlextra \
-            --reporter-htmlextra-export newman-reports/automation-exercise.html || status=1
+          if [ "${{ steps.ae.outputs.status }}" != "403" ]; then
+            npx newman run collections/automation-exercise-api.postman_collection.json \
+              -e environments/automation-exercise.postman_environment.json \
+              --env-var "CI=true" \
+              --reporters cli,htmlextra \
+              --reporter-htmlextra-export newman-reports/automation-exercise.html || status=1
+          fi
           npx newman run collections/restful-booker-api.postman_collection.json \
             -e environments/restful-booker.postman_environment.json \
             --reporters cli,htmlextra \
